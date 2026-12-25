@@ -105,6 +105,7 @@ const Sponsors = () => {
     "/brochure_page-0009.jpg",
     "/brochure_page-0010.jpg",
     "/brochure_page-0011.jpg",
+    "/brochure_page-0012.jpg",
   ];
 
   const sliderSettings = {
