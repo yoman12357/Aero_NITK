@@ -176,6 +176,93 @@
   background: #3a84bc;
 }
 
+.apply-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.recruitment-card textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+.recruitment-error {
+  color: #fca5a5;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-transform: none;
+  margin-top: -4px;
+}
+
+.recruitment-error-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.6);
+  border-left: 4px solid #dc2626;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 4px;
+}
+
+.recruitment-error-icon {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fca5a5;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.recruitment-error-box p {
+  color: #fca5a5;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.recruitment-success-card {
+  background: #111827;
+  border-left: 4px solid #3494eb;
+  border-radius: 6px;
+  text-align: center;
+  gap: 14px;
+}
+
+.recruitment-success-heading {
+  color: #3494eb;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.recruitment-success-text {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .recruitment-section {
+    padding: 100px 16px 50px;
+  }
+
+  .recruitment-title {
+    font-size: 1.8rem;
+    letter-spacing: 2.5px;
+    margin-bottom: 28px;
+  }
+
+  .recruitment-card {
+    padding: 30px 20px;
+    gap: 20px;
+  }
+}
+
 /* Payment QR code + screenshot upload (EventRegistrationForm.jsx) */
 
 .payment-qr-section {

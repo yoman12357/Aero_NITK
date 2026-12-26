@@ -1,217 +1,324 @@
-// import React, { useState, useEffect } from 'react';
-// import './recruitment_page.css';
-// import Footer from './footer.jsx';
-// import { saveApplicant, checkDuplicateApplication, getApplicationCount } from '../firebase.js';
-// import { Helmet } from 'react-helmet-async';
+import React, { useState } from 'react';
+import './recruitment_page.css';
+import Footer from './footer.jsx';
+import { saveApplicant, checkDuplicateApplication } from '../firebase.js';
+import { Helmet } from 'react-helmet-async';
 
-// const teams = ["Technical", "Web team", "UI/UX Designer", "Media", "Marketing"];
-// const years = ["1st Year", "2nd Year"];
-// const branches = [
-//   "Computer Science and Engineering", "Artificial Intelligence", "Information Technology",
-//   "Electronics and Communication Engineering", "Electrical and Electronics Engineering",
-//   "Computational and Data Science", "Mechanical Engineering", "Mathematical and Computational Sciences",
-//   "Civil Engineering", "Chemical Engineering", "Metallurgical and Materials Engineering", "Mining Engineering"
-// ];
+const years = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
+const departments = [
+  'Computer Science and Engineering',
+  'Artificial Intelligence',
+  'Information Technology',
+  'Electronics and Communication Engineering',
+  'Electrical and Electronics Engineering',
+  'Computational and Data Science',
+  'Mechanical Engineering',
+  'Mathematical and Computational Sciences',
+  'Civil Engineering',
+  'Chemical Engineering',
+  'Metallurgical and Materials Engineering',
+  'Mining Engineering'
+];
 
-// const RecruitmentForm = () => {
-//   const [isSubmitting, setIsSubmitting] = useState(false);
-//   const [applicationCount, setApplicationCount] = useState(null);
-//   const [formData, setFormData] = useState({
-//     name: "",
-//     email: "",
-//     rollNo: "",
-//     phone: "",
-//     branch: "",
-//     year: "",
-//     selectedTeam: "",
-//     whyJoin: "",
-//     hp_field: ""
-//   });
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+const PHONE_REGEX = /^[6-9]\d{9}$/;
+const ROLL_REGEX = /^\d{3}[A-Z]{2}\d{3}$/;
+const RECRUITMENT_YEAR = '2027';
 
-//   // Fetch application count on component mount
-//   useEffect(() => {
-//     const fetchCount = async () => {
-//       const count = await getApplicationCount();
-//       setApplicationCount(count);
-//     };
-//     fetchCount();
-//   }, []);
+const initialFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  roll: '',
+  department: '',
+  year: '',
+  whyJoin: '',
+  hp_field: ''
+};
 
-//   const handleInputChange = (e) => {
-//     const { name, value } = e.target;
-//     setFormData((prev) => ({ ...prev, [name]: value }));
-//   };
+const RecruitmentForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [formData, setFormData] = useState(initialFormData);
 
-//   const handleTeamSelect = (team) => {
-//     setFormData((prev) => ({ ...prev, selectedTeam: team }));
-//   };
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+    if (submitError) {
+      setSubmitError('');
+    }
+  };
 
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
+  const validate = (data) => {
+    const nextErrors = {};
 
-//     // 1. Honeypot check
-//     if (formData.hp_field) {
-//       console.warn("Bot detected via honeypot.");
-//       return;
-//     }
+    if (!data.name) {
+      nextErrors.name = 'Name is required.';
+    }
+    if (!data.email) {
+      nextErrors.email = 'Email ID is required.';
+    } else if (!EMAIL_REGEX.test(data.email)) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (!data.phone) {
+      nextErrors.phone = 'Phone number is required.';
+    } else if (!PHONE_REGEX.test(data.phone)) {
+      nextErrors.phone = 'Please enter a valid 10-digit Indian mobile number.';
+    }
+    if (!data.roll) {
+      nextErrors.roll = 'Roll number is required.';
+    } else if (!ROLL_REGEX.test(data.roll)) {
+      nextErrors.roll = 'Please enter a valid roll number (e.g., 251AI040).';
+    }
+    if (!data.department) {
+      nextErrors.department = 'Please select your department.';
+    }
+    if (!data.year) {
+      nextErrors.year = 'Please select your year of study.';
+    }
+    if (!data.whyJoin) {
+      nextErrors.whyJoin = 'Please tell us why you want to join AeroNITK.';
+    }
 
-//     // 2. Data Validation
-//     const emailRegex = /^[^\s@]+@nitk\.edu\.in$/;
-//     if (!emailRegex.test(formData.email)) {
-//       alert("Please enter a valid NITK email address (@nitk.edu.in).");
-//       return;
-//     }
-//     if (formData.name.trim().length < 3) {
-//       alert("Name must be at least 3 characters.");
-//       return;
-//     }
-//     if (!/^(251|241)/.test(formData.rollNo)) {
-//       alert("Roll number must start with 251 or 241.");
-//       return;
-//     }
-//     if (!/^[0-9]{10}$/.test(formData.phone)) {
-//       alert("Phone number must be exactly 10 digits.");
-//       return;
-//     }
+    return nextErrors;
+  };
 
-//     if (!formData.selectedTeam) {
-//       alert("Please select one team to join.");
-//       return;
-//     }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-//     // Check minimum word count for whyJoin field
-//     const whyJoinWords = formData.whyJoin.trim().split(/\s+/).filter(word => word.length > 0);
-//     if (whyJoinWords.length < 50) {
-//       alert(`Please write at least 50 words in the "Why do you want to join AeroNITK?" section. Current word count: ${whyJoinWords.length}`);
-//       return;
-//     }
+    // Honeypot check
+    if (formData.hp_field) {
+      console.warn('Bot detected via honeypot.');
+      return;
+    }
 
-//     setIsSubmitting(true);
-    
-//     // Check for duplicates before submission
-//     const duplicateCheck = await checkDuplicateApplication({
-//       rollNo: formData.rollNo,
-//       email: formData.email,
-//       phone: formData.phone
-//     });
-    
-//     if (duplicateCheck.duplicate) {
-//       alert(`An application with this ${duplicateCheck.field} already exists. Each user can only submit one application.`);
-//       setIsSubmitting(false);
-//       return;
-//     }
-    
-//     const result = await saveApplicant(formData);
-//     setIsSubmitting(false);
+    const cleanedData = {
+      name: formData.name.trim(),
+      email: formData.email.trim().toLowerCase(),
+      phone: formData.phone.trim(),
+      roll: formData.roll.trim().toUpperCase(),
+      department: formData.department.trim(),
+      year: formData.year.trim(),
+      whyJoin: formData.whyJoin.trim()
+    };
 
-//     if (result.success) {
-//       if (window.gtag) {
-//         window.gtag('event', 'recruitment_apply_submit', {
-//           'event_category': 'Engagement',
-//           'event_label': 'Join Our Team'
-//         });
-//       }
-//       window.location.href = '/recruitment-success';
-//     }
-//   };
+    const validationErrors = validate(cleanedData);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      setSubmitError('');
+      return;
+    }
 
-//   return (
-//     <>
-//       <Helmet>
-//         <title>Recruitment | Aero NITK</title>
-//         <meta name="description" content="Join Aero NITK! We are looking for passionate students to join our technical and marketing subsystems." />
-//         <link rel="canonical" href="https://aeronitk.in/recruitment" />
-//       </Helmet>
-//       <section className="recruitment-section">
-//         {/* Application Counter */}
-//         {applicationCount !== null && (
-//           <div className="application-counter">
-//             <span className="counter-label">Total Applications:</span>
-//             <span className="counter-number">{applicationCount}</span>
-//           </div>
-//         )}
-        
-//         {/* Header moved outside the form to be styled independently */}
-//         <h2 className="recruitment-title">JOIN OUR TEAM</h2>
+    setErrors({});
+    setSubmitError('');
+    setIsSubmitting(true);
 
-//         <form className="recruitment-card" onSubmit={handleSubmit}>
-//           {/* Honeypot field */}
-//           <div style={{ display: 'none' }} aria-hidden="true">
-//             <input type="text" name="hp_field" value={formData.hp_field} onChange={handleInputChange} tabIndex="-1" autoComplete="off" />
-//           </div>
-//           <label>NAME
-//             <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Your Full Name" />
-//           </label>
-//           <label>E-Mail
-//             <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="E-mail" />
-//           </label>
+    try {
+      const duplicateCheck = await checkDuplicateApplication({
+        rollNo: cleanedData.roll,
+        email: cleanedData.email
+      });
 
-//           <label>ROLL NUMBER
-//             <input type="text" name="rollNo" value={formData.rollNo} onChange={handleInputChange} required placeholder="Your Roll Number" />
-//           </label>
+      if (duplicateCheck.duplicate) {
+        setSubmitError('You have already applied with this Roll Number or Email.');
+        setIsSubmitting(false);
+        return;
+      }
 
-//           <label>PHONE NUMBER
-//             <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required placeholder="10-Digit Number" pattern="[0-9]{10}" />
-//           </label>
+      const result = await saveApplicant({
+        ...cleanedData,
+        source: 'recruitment',
+        recruitmentYear: RECRUITMENT_YEAR
+      });
 
-//           <label>BRANCH
-//             <select name="branch" value={formData.branch} onChange={handleInputChange} required>
-//               <option value="" disabled hidden>Select Here</option>
-//               {branches.map((br, idx) => (
-//                 <option key={idx} value={br} style={{ color: '#ffffff' }}>
-//                   {br}
-//                 </option>
-//               ))}
-//             </select>
-//           </label>
+      if (result.success) {
+        if (window.gtag) {
+          window.gtag('event', 'recruitment_apply_submit', {
+            event_category: 'Engagement',
+            event_label: 'Join AeroNITK'
+          });
+        }
+        setFormData(initialFormData);
+        setIsSubmitted(true);
+      } else {
+        setSubmitError('Something went wrong while submitting your application. Please try again.');
+      }
+    } catch {
+      setSubmitError('Something went wrong while submitting your application. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
-//           <label>YEAR
-//             <select name="year" value={formData.year} onChange={handleInputChange} required>
-//               <option value="" disabled hidden>Select Here</option>
-//               {years.map((year, idx) => (
-//                 <option key={idx} value={year} style={{ color: '#ffffff' }}>
-//                   {year}
-//                 </option>
-//               ))}
-//             </select>
-//           </label>
+  return (
+    <>
+      <Helmet>
+        <title>Join AeroNITK | Recruitment</title>
+        <meta
+          name="description"
+          content="Join Aero NITK! We are looking for passionate students to join our team."
+        />
+        <link rel="canonical" href="https://aeronitk.in/recruitment" />
+      </Helmet>
 
-//           <fieldset>
-//             <legend>SELECT YOUR PREFERRED TEAM</legend>
-//             <div className="teams-checkboxes">
-//               {teams.map((team) => (
-//                 <label key={team} className="team-checkbox">
-//                   <input
-//                     type="radio"
-//                     name="teamSelection"
-//                     checked={formData.selectedTeam === team}
-//                     onChange={() => handleTeamSelect(team)}
-//                   />
-//                   <span>{team}</span>
-//                 </label>
-//               ))}
-//             </div>
-//           </fieldset>
+      <section className="recruitment-section">
+        <h2 className="recruitment-title">JOIN AERONITK</h2>
 
-//           <label>WHY DO YOU WANT TO JOIN AERONITK? (Minimum 50 words)
-//             <textarea
-//               name="whyJoin"
-//               value={formData.whyJoin}
-//               onChange={handleInputChange}
-//               required
-//               placeholder="Please write at least 50 words explaining your interest, skills, and motivation for joining Aero NITK..."
-//               rows="4"
-//             />
-//           </label>
+        {isSubmitted ? (
+          <div className="recruitment-card recruitment-success-card" role="status">
+            <h3 className="recruitment-success-heading">Application Submitted!</h3>
+            <p className="recruitment-success-text">
+              Your application to join AeroNITK has been submitted successfully. We will review
+              your response and get back to you soon.
+            </p>
+          </div>
+        ) : (
+          <form className="recruitment-card" onSubmit={handleSubmit} noValidate>
+            {/* Honeypot field */}
+            <div style={{ display: 'none' }} aria-hidden="true">
+              <input
+                type="text"
+                name="hp_field"
+                value={formData.hp_field}
+                onChange={handleInputChange}
+                tabIndex="-1"
+                autoComplete="off"
+              />
+            </div>
 
-//           <button className="apply-btn" type="submit" disabled={isSubmitting}>
-//             {isSubmitting ? "SUBMITTING..." : "APPLY NOW"}
-//           </button>
-//         </form>
-//       </section>
-//       <Footer />
-//     </>
-//   );
-// };
+            <label>
+              NAME
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleInputChange}
+                required
+                placeholder="Your Full Name"
+                aria-invalid={Boolean(errors.name)}
+              />
+              {errors.name && <span className="recruitment-error" role="alert">{errors.name}</span>}
+            </label>
 
-// export default RecruitmentForm;
+            <label>
+              EMAIL ID
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                required
+                placeholder="you@example.com"
+                aria-invalid={Boolean(errors.email)}
+              />
+              {errors.email && <span className="recruitment-error" role="alert">{errors.email}</span>}
+            </label>
+
+            <label>
+              PHONE NUMBER
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleInputChange}
+                required
+                placeholder="10-Digit Mobile Number"
+                aria-invalid={Boolean(errors.phone)}
+              />
+              {errors.phone && <span className="recruitment-error" role="alert">{errors.phone}</span>}
+            </label>
+
+            <label>
+              ROLL NUMBER
+              <input
+                type="text"
+                name="roll"
+                value={formData.roll}
+                onChange={handleInputChange}
+                required
+                placeholder="e.g., 251AI040"
+                aria-invalid={Boolean(errors.roll)}
+              />
+              {errors.roll && <span className="recruitment-error" role="alert">{errors.roll}</span>}
+            </label>
+
+            <label>
+              DEPARTMENT
+              <select
+                name="department"
+                value={formData.department}
+                onChange={handleInputChange}
+                required
+                aria-invalid={Boolean(errors.department)}
+              >
+                <option value="" disabled hidden>Select Here</option>
+                {departments.map((dept) => (
+                  <option key={dept} value={dept}>
+                    {dept}
+                  </option>
+                ))}
+              </select>
+              {errors.department && (
+                <span className="recruitment-error" role="alert">{errors.department}</span>
+              )}
+            </label>
+
+            <label>
+              YEAR
+              <select
+                name="year"
+                value={formData.year}
+                onChange={handleInputChange}
+                required
+                aria-invalid={Boolean(errors.year)}
+              >
+                <option value="" disabled hidden>Select Here</option>
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+              {errors.year && <span className="recruitment-error" role="alert">{errors.year}</span>}
+            </label>
+
+            <label>
+              WHY DO YOU WANT TO JOIN AERONITK?
+              <textarea
+                name="whyJoin"
+                value={formData.whyJoin}
+                onChange={handleInputChange}
+                required
+                placeholder="Tell us about your interest, skills, and motivation for joining AeroNITK..."
+                rows="4"
+                aria-invalid={Boolean(errors.whyJoin)}
+              />
+              {errors.whyJoin && (
+                <span className="recruitment-error" role="alert">{errors.whyJoin}</span>
+              )}
+            </label>
+
+            {submitError && (
+              <div className="recruitment-error-box" role="alert">
+                <span className="recruitment-error-icon">!</span>
+                <p>{submitError}</p>
+              </div>
+            )}
+
+            <button className="apply-btn" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'SUBMITTING...' : 'APPLY NOW'}
+            </button>
+          </form>
+        )}
+      </section>
+      <Footer />
+    </>
+  );
+};
+
+export default RecruitmentForm;

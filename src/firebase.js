@@ -272,6 +272,39 @@ export const checkDuplicateApplication = (args) => checkDuplicateInCollection('a
 // Returns current number of recruitment applications (efficient — no document download)
 export const getApplicationCount = () => getCollectionCount('applicants');
 
+// Fetch all recruitment applications from Firestore, newest first
+// by submittedAt (falling back to createdAt when submittedAt is missing).
+export const getApplicants = async () => {
+    try {
+        const snap = await getDocs(collection(db, 'applicants'));
+        const getMillis = (value) => {
+            if (!value) return 0;
+            if (value.toMillis) return value.toMillis();
+            if (value.seconds) return value.seconds * 1000;
+            const parsed = new Date(value).getTime();
+            return Number.isNaN(parsed) ? 0 : parsed;
+        };
+
+        const applicants = snap.docs.map((applicantDoc) => ({
+            id: applicantDoc.id,
+            ...applicantDoc.data(),
+        }));
+
+        applicants.sort((a, b) => {
+            const aTime = getMillis(a.submittedAt) || getMillis(a.createdAt);
+            const bTime = getMillis(b.submittedAt) || getMillis(b.createdAt);
+            return bTime - aTime;
+        });
+
+        return { success: true, data: applicants };
+    } catch (error) {
+        if (import.meta.env.MODE === 'development') {
+            console.error('Error fetching applicants:', error);
+        }
+        return { success: false, error };
+    }
+};
+
 // ---------------------------------------------------------------------------
 // Registration Form Templates Management
 // ---------------------------------------------------------------------------

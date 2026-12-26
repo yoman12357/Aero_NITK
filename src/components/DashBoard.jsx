@@ -18,6 +18,7 @@ import GalleryEditorModal from './Dashboard/components/GalleryEditorModal.jsx';
 import HomeTab from './Dashboard/views/HomeTab.jsx';
 import EventsTab from './Dashboard/views/EventsTab.jsx';
 import RegistrationsTab from './Dashboard/views/RegistrationsTab.jsx';
+import ApplicantsTab from './Dashboard/views/ApplicantsTab.jsx';
 import GalleryTab from './Dashboard/views/GalleryTab.jsx';
 import GalleryFolderPage from './Dashboard/views/GalleryFolderPage.jsx';
 import TeamsTab from './Dashboard/views/TeamsTab.jsx';
@@ -326,6 +327,9 @@ const handleDeleteEvent = async (eventId) => {
                             regCounts={regCounts}
                             regLoading={regLoading}
                         />
+                    )}
+                    {activeTab === 'applicants' && (
+                        <ApplicantsTab />
                     )}
                     {activeTab === 'teams' && (
                         <TeamsTab />

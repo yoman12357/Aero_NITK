@@ -17,6 +17,7 @@ function Sidebar({ activeTab }) {
                 <NavLink to="/dashboard/events" className={({ isActive }) => (isActive || activeTab === 'events' ? 'active' : '')}><span className="nav-icon">▣</span>Events</NavLink>
                 <NavLink to="/dashboard/templates" className={({ isActive }) => (isActive || activeTab === 'templates' ? 'active' : '')}><span className="nav-icon">📋</span>Templates</NavLink>
                 <NavLink to="/dashboard/registrations" className={({ isActive }) => (isActive || activeTab === 'registrations' ? 'active' : '')}><span className="nav-icon">▤</span>Registrations</NavLink>
+                <NavLink to="/dashboard/applicants" className={({ isActive }) => (isActive || activeTab === 'applicants' ? 'active' : '')}><span className="nav-icon">✉</span>Recruitment Applicants</NavLink>
                 <NavLink to="/dashboard/gallery" className={({ isActive }) => (isActive || activeTab === 'gallery' ? 'active' : '')}><span className="nav-icon">◫</span>Gallery</NavLink>
                 <NavLink to="/dashboard/participants" className={({ isActive }) => (isActive || activeTab === 'participants' ? 'active' : '')}><span className="nav-icon">👥</span>Participants</NavLink>
                 <NavLink to="/dashboard/alumni" className={({ isActive }) => (isActive || activeTab === 'alumni' ? 'active' : '')}><span className="nav-icon">🎓</span>Alumni</NavLink>

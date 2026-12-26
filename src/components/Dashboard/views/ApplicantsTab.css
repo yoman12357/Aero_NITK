@@ -1,0 +1,101 @@
+.admin-dashboard-applicants-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    max-width: 1080px;
+}
+
+.admin-dashboard-applicants-search {
+    flex: 1 1 260px;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(14, 18, 26, 0.92);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.admin-dashboard-applicants-search:focus,
+.admin-dashboard-applicants-select:focus {
+    border-color: rgba(120, 188, 255, 0.7);
+}
+
+.admin-dashboard-applicants-search::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.admin-dashboard-applicants-select {
+    flex: 0 1 200px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    background: rgba(14, 18, 26, 0.92);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.admin-dashboard-applicants-select option {
+    background: #0e121a;
+    color: #fff;
+}
+
+.admin-dashboard-applicants-clear {
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-dashboard-applicants-clear:hover {
+    border-color: rgba(120, 188, 255, 0.6);
+    color: #fff;
+}
+
+.admin-dashboard-applicants-why {
+    max-width: 280px;
+    min-width: 180px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 700px) {
+    .admin-dashboard-applicants-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-dashboard-applicants-search,
+    .admin-dashboard-applicants-select,
+    .admin-dashboard-applicants-clear {
+        width: 100%;
+        flex: none;
+    }
+
+    .admin-dashboard-applicants-table th:nth-child(3),
+    .admin-dashboard-applicants-table td:nth-child(3),
+    .admin-dashboard-applicants-table th:nth-child(4),
+    .admin-dashboard-applicants-table td:nth-child(4) {
+        display: table-cell;
+    }
+}
