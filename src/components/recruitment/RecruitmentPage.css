@@ -291,9 +291,9 @@
   background-color: #80C5D8;
 }
 
-/* Left Column: Blueprint Showcase Card (hidden on mobile < 1024px) */
+/* Left Column: Blueprint Showcase Card (visible on mobile & desktop) */
 .rec-blueprint-card {
-  display: none;
+  display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
@@ -302,7 +302,10 @@
 .rec-blueprint-viewport {
   position: relative;
   flex: 1 1 auto;
-  min-height: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 185px;
+  max-height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -482,6 +485,21 @@
     inset 0 -1px 0 rgba(2, 12, 26, 0.8),
     0 2px 5px rgba(2, 12, 26, 0.45);
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@media (max-width: 520px) {
+  .rec-overview-header {
+    flex-wrap: wrap;
+  }
+
+  .rec-subsystems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rec-subsystem-tab {
+    min-height: 38px;
+    padding: 8px 10px;
+  }
 }
 
 .rec-subsystem-tab:hover {
@@ -1205,7 +1223,9 @@
 
   .rec-blueprint-viewport {
     flex: 1 1 0%;
+    aspect-ratio: auto;
     min-height: 235px;
+    max-height: none;
   }
 
   .rec-showcase-title {

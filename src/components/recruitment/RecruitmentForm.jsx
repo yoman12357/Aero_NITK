@@ -240,7 +240,7 @@ const RecruitmentForm = () => {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  placeholder="you@example.com"
+                  placeholder="example@nitk.edu.in"
                   autoComplete="email"
                   aria-invalid={Boolean(errors.email)}
                 />
