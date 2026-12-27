@@ -110,14 +110,14 @@ const BlueprintShowcaseCard = () => {
         <svg className="rec-blueprint-grid-bg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="rec-cad-minor" width="18" height="18" patternUnits="userSpaceOnUse">
-              <path d="M 18 0 L 0 0 0 18" stroke="#1e3a52" strokeWidth="0.6" strokeOpacity="0.45" fill="none" />
+              <path d="M 18 0 L 0 0 0 18" stroke="#018BB1" strokeWidth="0.6" strokeOpacity="0.28" fill="none" />
             </pattern>
             <pattern id="rec-cad-major" width="72" height="72" patternUnits="userSpaceOnUse">
               <rect width="72" height="72" fill="url(#rec-cad-minor)" />
-              <path d="M 72 0 L 0 0 0 72" stroke="#38bdf8" strokeWidth="0.7" strokeOpacity="0.14" fill="none" />
+              <path d="M 72 0 L 0 0 0 72" stroke="#80C5D8" strokeWidth="0.7" strokeOpacity="0.16" fill="none" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="#0c1927" />
+          <rect width="100%" height="100%" fill="#04172C" />
           <rect width="100%" height="100%" fill="url(#rec-cad-major)" />
         </svg>
 

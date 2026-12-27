@@ -28,16 +28,7 @@ const RecruitmentPage = ({ includeNavbar = true }) => {
       </Helmet>
 
       <div className="rec-page">
-        <div className="rec-bg-layer" aria-hidden="true">
-          <img
-            className="rec-bg-image"
-            src="/bg-hanger.webp"
-            alt=""
-            decoding="async"
-            fetchPriority="high"
-          />
-          <div className="rec-bg-overlay" />
-        </div>
+        <div className="rec-bg-layer" aria-hidden="true" />
 
         {includeNavbar && <Navbar isScrolled={isScrolled} />}
 
