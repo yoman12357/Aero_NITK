@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { FaUserCircle, FaLinkedin, FaTimes } from 'react-icons/fa';
 
+function normalizeLinkedinUrl(url) {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 function AlumniModal({
     isOpen,
     onClose,
@@ -10,9 +16,12 @@ function AlumniModal({
     availableBatches = ['2025', '2024']
 }) {
     const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
     const [batch, setBatch] = useState(defaultBatch || '2025');
     const [role, setRole] = useState('');
     const [company, setCompany] = useState('');
+    const [message, setMessage] = useState('');
+    const [questions, setQuestions] = useState('');
     const [linkedin, setLinkedin] = useState('');
     const [imagePreview, setImagePreview] = useState(null);
     const [imageFile, setImageFile] = useState(null);
@@ -36,16 +45,22 @@ function AlumniModal({
 
         if (editingMember) {
             setName(editingMember.name || '');
+            setEmail(editingMember.email || '');
             setBatch(editingMember.batch || defaultBatch || '2025');
             setRole(editingMember.role || '');
             setCompany(editingMember.company || '');
+            setMessage(editingMember.message || '');
+            setQuestions(editingMember.questions || '');
             setLinkedin(editingMember.linkedin || '');
             setImagePreview(editingMember.image || null);
         } else {
             setName('');
+            setEmail('');
             setBatch(defaultBatch || availableBatches[0] || '2025');
             setRole('');
             setCompany('');
+            setMessage('');
+            setQuestions('');
             setLinkedin('');
             setImagePreview(null);
         }
@@ -76,10 +91,13 @@ function AlumniModal({
         onSubmit({
             id: editingMember?.id,
             name: name.trim(),
+            email: email.trim(),
             batch: (editingMember?.batch || defaultBatch || batch).trim(),
             role: role.trim(),
             company: company.trim(),
-            linkedin: linkedin.trim(),
+            message: message.trim(),
+            questions: questions.trim(),
+            linkedin: normalizeLinkedinUrl(linkedin),
             image: imagePreview,
             imageFile: imageFile
         });
@@ -114,7 +132,7 @@ function AlumniModal({
 
                 <form className="admin-dashboard-modal-form" onSubmit={handleSubmit}>
                     <div className="admin-dashboard-modal-field">
-                        <span>Profile Photo</span>
+                        <span>Profile Photo for the Website</span>
                         <div className="admin-dashboard-alumni-upload-row">
                             <div className="admin-dashboard-alumni-avatar-preview">
                                 {imagePreview && !imageError ? (
@@ -152,20 +170,32 @@ function AlumniModal({
                         </div>
                     </div>
 
-                    <label className="admin-dashboard-modal-field">
-                        <span>Full Name *</span>
-                        <input
-                            type="text"
-                            required
-                            placeholder="e.g. Ojas Agrawal"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                        />
-                    </label>
+                    <div className="admin-dashboard-modal-row">
+                        <label className="admin-dashboard-modal-field">
+                            <span>Full Name *</span>
+                            <input
+                                type="text"
+                                required
+                                placeholder="e.g. Lavnnya Patil"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
+                            />
+                        </label>
+
+                        <label className="admin-dashboard-modal-field">
+                            <span>Email Address</span>
+                            <input
+                                type="email"
+                                placeholder="e.g. name@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                            />
+                        </label>
+                    </div>
 
                     {!defaultBatch && (
                         <label className="admin-dashboard-modal-field">
-                            <span>Graduation Batch *</span>
+                            <span>Batch of *</span>
                             <select value={batch} onChange={(e) => setBatch(e.target.value)}>
                                 {availableBatches.map((b) => (
                                     <option key={b} value={b}>
@@ -176,26 +206,59 @@ function AlumniModal({
                         </label>
                     )}
 
+                    <div className="admin-dashboard-modal-row">
+                        <label className="admin-dashboard-modal-field">
+                            <span>Current Company</span>
+                            <input
+                                type="text"
+                                placeholder="e.g. Bajaj Auto Limited"
+                                value={company}
+                                onChange={(e) => setCompany(e.target.value)}
+                            />
+                        </label>
+
+                        <label className="admin-dashboard-modal-field">
+                            <span>Club Role / Subsystem (Optional)</span>
+                            <input
+                                type="text"
+                                placeholder="e.g. Aerodynamics Subsystem Lead"
+                                value={role}
+                                onChange={(e) => setRole(e.target.value)}
+                            />
+                        </label>
+                    </div>
+
                     <label className="admin-dashboard-modal-field">
-                        <span>
-                            <FaLinkedin style={{ color: '#0a66c2', marginRight: '6px', verticalAlign: '-2px' }} />
-                            LinkedIn Profile URL
-                        </span>
-                        <input
-                            type="url"
-                            placeholder="https://linkedin.com/in/username"
-                            value={linkedin}
-                            onChange={(e) => setLinkedin(e.target.value)}
+                        <span>One Sentence for the Club</span>
+                        <textarea
+                            rows="2"
+                            placeholder="Share a message or piece of advice for the club..."
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
                         />
                     </label>
 
                     <label className="admin-dashboard-modal-field">
-                        <span>Club Role / Subsystem (Optional)</span>
+                        <span>Any Questions for Us</span>
+                        <textarea
+                            rows="2"
+                            placeholder="Any questions or thoughts for the team..."
+                            value={questions}
+                            onChange={(e) => setQuestions(e.target.value)}
+                        />
+                    </label>
+
+                    <label className="admin-dashboard-modal-field">
+                        <span>
+                            <FaLinkedin style={{ color: '#0a66c2', marginRight: '6px', verticalAlign: '-2px' }} />
+                            LinkedIn Profile
+                        </span>
                         <input
                             type="text"
-                            placeholder="e.g. Aerodynamics Subsystem Lead"
-                            value={role}
-                            onChange={(e) => setRole(e.target.value)}
+                            inputMode="url"
+                            placeholder="https://www.linkedin.com/in/username"
+                            value={linkedin}
+                            onChange={(e) => setLinkedin(e.target.value)}
                         />
                     </label>
 

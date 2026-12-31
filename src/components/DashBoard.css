@@ -2099,6 +2099,73 @@
 	margin-top: 4px;
 }
 
+.admin-dashboard-alumni-meta-line {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 2px 0 4px;
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: rgba(255, 255, 255, 0.9);
+	line-height: 1.35;
+}
+
+.admin-dashboard-alumni-meta-line svg {
+	color: #8fc6ff;
+	font-size: 0.78rem;
+	flex-shrink: 0;
+}
+
+.admin-dashboard-alumni-email-link {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 4px 0;
+	font-size: 0.78rem;
+	color: rgba(255, 255, 255, 0.74);
+	text-decoration: none;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	transition: color 0.2s;
+}
+
+.admin-dashboard-alumni-email-link:hover {
+	color: #8fc6ff;
+}
+
+.admin-dashboard-alumni-email-link svg {
+	flex-shrink: 0;
+	font-size: 0.75rem;
+}
+
+.admin-dashboard-alumni-card-notes {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-dashboard-alumni-quote {
+	margin: 0;
+	font-size: 0.84rem;
+	font-style: italic;
+	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.45;
+}
+
+.admin-dashboard-alumni-question {
+	margin: 0;
+	font-size: 0.8rem;
+	color: rgba(255, 255, 255, 0.68);
+	line-height: 1.4;
+}
+
+.admin-dashboard-alumni-question strong {
+	color: #8fc6ff;
+}
+
 /* Card Bottom Actions: Edit & Delete */
 .admin-dashboard-alumni-card-actions {
 	display: flex;

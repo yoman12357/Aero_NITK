@@ -45,8 +45,21 @@ export default defineType({
               type: 'string',
               validation: (Rule) => Rule.required(),
             }),
+            defineField({ name: 'email', title: 'Email Address', type: 'email' }),
             defineField({ name: 'role', title: 'Role / Subsystem', type: 'string' }),
-            defineField({ name: 'company', title: 'Company', type: 'string' }),
+            defineField({ name: 'company', title: 'Current Company', type: 'string' }),
+            defineField({
+              name: 'message',
+              title: 'One Sentence for the Club',
+              type: 'text',
+              rows: 2,
+            }),
+            defineField({
+              name: 'questions',
+              title: 'Any Questions for Us',
+              type: 'text',
+              rows: 2,
+            }),
             defineField({ name: 'linkedin', title: 'LinkedIn URL', type: 'url' }),
             defineField({
               name: 'image',
@@ -56,7 +69,7 @@ export default defineType({
             }),
           ],
           preview: {
-            select: { title: 'name', subtitle: 'role', media: 'image' },
+            select: { title: 'name', subtitle: 'company', media: 'image' },
           },
         }),
       ],

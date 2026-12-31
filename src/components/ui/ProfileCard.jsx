@@ -1,18 +1,26 @@
 import React, { useEffect, useState } from "react";
-import { FaLinkedin, FaUserCircle } from "react-icons/fa";
+import { FaEnvelope, FaLinkedin, FaUserCircle } from "react-icons/fa";
 import "./ProfileCard.css";
 
-const ProfileCard = ({ name, image, linkedin }) => {
+function formatExternalUrl(url) {
+  const trimmed = (url || "").trim();
+  if (!trimmed) return "";
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
+const ProfileCard = ({ name, email, image, linkedin, company, message, questions }) => {
   const [hasImageError, setHasImageError] = useState(false);
 
   useEffect(() => {
     setHasImageError(false);
   }, [image]);
 
+  const linkedinHref = formatExternalUrl(linkedin);
+
   const handleOpenLinkedIn = (e) => {
     e.stopPropagation(); // prevents bubbling
-    if (linkedin) {
-      window.open(linkedin, "_blank", "noopener,noreferrer");
+    if (linkedinHref) {
+      window.open(linkedinHref, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -21,7 +29,7 @@ const ProfileCard = ({ name, image, linkedin }) => {
       <div
         className="profile-card-image-wrapper"
         onClick={handleOpenLinkedIn}
-        style={{ cursor: linkedin ? "pointer" : "default" }}
+        style={{ cursor: linkedinHref ? "pointer" : "default" }}
       >
         {image && !hasImageError ? (
           <img
@@ -38,7 +46,7 @@ const ProfileCard = ({ name, image, linkedin }) => {
       <div className="profile-card-info">
         <span className="profile-card-name">{name}</span>
 
-        {linkedin && (
+        {linkedinHref && (
           <span
             className="profile-card-linkedin-icon"
             onClick={handleOpenLinkedIn}
@@ -48,6 +56,24 @@ const ProfileCard = ({ name, image, linkedin }) => {
           </span>
         )}
       </div>
+
+      {company && <p className="profile-card-company">{company}</p>}
+      {email && (
+        <a
+          href={`mailto:${email}`}
+          className="profile-card-email"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <FaEnvelope />
+          <span>{email}</span>
+        </a>
+      )}
+      {message && <p className="profile-card-message">“{message}”</p>}
+      {questions && (
+        <p className="profile-card-question">
+          <strong>Question:</strong> {questions}
+        </p>
+      )}
     </div>
   );
 };

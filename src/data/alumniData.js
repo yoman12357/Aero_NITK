@@ -23,8 +23,11 @@ function normalizeMember(m) {
     return {
         id: m._key,
         name: m.name,
+        email: m.email || '',
         role: m.role || '',
         company: m.company || '',
+        message: m.message || '',
+        questions: m.questions || '',
         linkedin: m.linkedin || '',
         image: m.image || null
     };
@@ -83,13 +86,16 @@ export async function deleteAlumniBatchApi(batchId, token) {
     return parseJsonResponse(res);
 }
 
-export async function saveAlumniMember({ batchId, memberId, name, role, company, linkedin, imageFile }, token) {
+export async function saveAlumniMember({ batchId, memberId, name, email, role, company, message, questions, linkedin, imageFile }, token) {
     const formData = new FormData();
     formData.append('batchId', batchId);
     if (memberId) formData.append('memberKey', memberId);
     formData.append('name', name);
+    formData.append('email', email || '');
     formData.append('role', role || '');
     formData.append('company', company || '');
+    formData.append('message', message || '');
+    formData.append('questions', questions || '');
     formData.append('linkedin', linkedin || '');
     if (imageFile) formData.append('image', imageFile);
 

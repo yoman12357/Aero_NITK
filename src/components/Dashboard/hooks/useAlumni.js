@@ -57,7 +57,7 @@ export function useAlumni() {
     }, [refreshData]);
 
     const resolveBatchDocId = useCallback((batchId) => {
-        const existing =  batches.find((b) => b.id === batchId || b.year === batchId);
+        const existing = batches.find((b) => b.id === batchId || b.year === batchId);
         return existing ? existing.id : batchId;
     }, [batches]);
 
@@ -111,8 +111,11 @@ export function useAlumni() {
             await saveAlumniMember({
                 batchId: resolveBatchDocId(batchId),
                 name: memberData.name,
+                email: memberData.email,
                 role: memberData.role,
                 company: memberData.company,
+                message: memberData.message,
+                questions: memberData.questions,
                 linkedin: memberData.linkedin,
                 imageFile: memberData.imageFile || null
             }, token);
@@ -130,8 +133,11 @@ export function useAlumni() {
                 batchId: resolveBatchDocId(batchId),
                 memberId,
                 name: memberData.name,
+                email: memberData.email,
                 role: memberData.role,
                 company: memberData.company,
+                message: memberData.message,
+                questions: memberData.questions,
                 linkedin: memberData.linkedin,
                 imageFile: memberData.imageFile || null
             }, token);

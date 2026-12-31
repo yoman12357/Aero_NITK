@@ -1,8 +1,25 @@
 import React, { useState, useMemo } from 'react';
 import { Navigate, useParams, Link } from 'react-router-dom';
-import { FaLinkedin, FaUserCircle, FaPlus, FaSearch, FaTrash, FaEdit, FaExternalLinkAlt, FaTimes } from 'react-icons/fa';
+import {
+    FaLinkedin,
+    FaUserCircle,
+    FaPlus,
+    FaSearch,
+    FaTrash,
+    FaEdit,
+    FaExternalLinkAlt,
+    FaTimes,
+    FaBriefcase,
+    FaEnvelope
+} from 'react-icons/fa';
 import AlumniModal from '../components/AlumniModal.jsx';
 import BatchFolderModal from '../components/BatchFolderModal.jsx';
+
+function formatExternalUrl(url) {
+    const trimmed = (url || '').trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
 
 function AlumniFolderPage({
     batches,
@@ -41,8 +58,11 @@ function AlumniFolderPage({
         const q = searchQuery.toLowerCase();
         return alumniList.filter(m =>
             (m.name && m.name.toLowerCase().includes(q)) ||
+            (m.email && m.email.toLowerCase().includes(q)) ||
             (m.role && m.role.toLowerCase().includes(q)) ||
-            (m.company && m.company.toLowerCase().includes(q))
+            (m.company && m.company.toLowerCase().includes(q)) ||
+            (m.message && m.message.toLowerCase().includes(q)) ||
+            (m.questions && m.questions.toLowerCase().includes(q))
         );
     }, [alumniList, searchQuery]);
 
@@ -220,15 +240,32 @@ function AlumniFolderPage({
                                         </span>
                                     </div>
 
+                                    {member.company && (
+                                        <p className="admin-dashboard-alumni-meta-line">
+                                            <FaBriefcase />
+                                            <span>{member.company}</span>
+                                        </p>
+                                    )}
+
                                     {member.role ? (
                                         <p className="admin-dashboard-alumni-role">{member.role}</p>
-                                    ) : (
+                                    ) : !member.company ? (
                                         <p className="admin-dashboard-alumni-role placeholder-role">AeroNITK Alumnus</p>
+                                    ) : null}
+
+                                    {member.email && (
+                                        <a
+                                            href={`mailto:${member.email}`}
+                                            className="admin-dashboard-alumni-email-link"
+                                        >
+                                            <FaEnvelope />
+                                            <span>{member.email}</span>
+                                        </a>
                                     )}
 
                                     {member.linkedin ? (
                                         <a
-                                            href={member.linkedin}
+                                            href={formatExternalUrl(member.linkedin)}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="admin-dashboard-alumni-linkedin-link"
@@ -243,6 +280,21 @@ function AlumniFolderPage({
                                     )}
                                 </div>
                             </div>
+
+                            {(member.message || member.questions) && (
+                                <div className="admin-dashboard-alumni-card-notes">
+                                    {member.message && (
+                                        <p className="admin-dashboard-alumni-quote">
+                                            “{member.message}”
+                                        </p>
+                                    )}
+                                    {member.questions && (
+                                        <p className="admin-dashboard-alumni-question">
+                                            <strong>Question:</strong> {member.questions}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
 
                             {/* Card Bottom Action Buttons */}
                             <div className="admin-dashboard-alumni-card-actions">

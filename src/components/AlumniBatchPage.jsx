@@ -6,7 +6,7 @@ import { Helmet } from 'react-helmet-async';
 import ProfileCard from "./ui/ProfileCard.jsx";
 import { fetchAlumniBatchDetail } from "../data/alumniData.js";
 
-const detailCacheKey = (batchId) => `alumni-batch-detail-v1-${batchId}`;
+const detailCacheKey = (batchId) => `alumni-batch-detail-v2-${batchId}`;
 
 function readCache(batchId) {
   try {
@@ -89,8 +89,12 @@ const AlumniBatchPage = () => {
               <ProfileCard
                 key={alumni.id || index}
                 name={alumni.name}
+                email={alumni.email}
                 image={alumni.image}
                 linkedin={alumni.linkedin}
+                company={alumni.company}
+                message={alumni.message}
+                questions={alumni.questions}
               />
             ))}
           </div>
